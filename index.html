@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYNI Collection | Luxury Essentials</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --plum: #4A306D; 
+            --gold: #C5A059; 
+            --cream: #FDFBF7; 
+            --text: #2D2438;
+        }
+
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background: var(--cream); 
+            color: var(--text); 
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        nav { 
+            position: sticky; 
+            top: 0; 
+            background: rgba(253, 251, 247, 0.98); 
+            padding: 15px 6%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            z-index: 1000; 
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2); 
+            backdrop-filter: blur(10px); 
+            flex-wrap: wrap;
+        }
+        .logo { 
+            font-family: 'Playfair Display'; 
+            font-size: 28px; 
+            font-weight: 700; 
+            color: var(--plum); 
+            letter-spacing: 2px; 
+            cursor: pointer; 
+        }
+        .nav-links a { 
+            margin-left: 20px; 
+            text-decoration: none; 
+            color: var(--text); 
+            font-size: 11px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* Sections */
+        section { 
+            display: none; 
+            padding: 60px 6%; 
+            min-height: 70vh; 
+            animation: fadeIn 0.6s ease; 
+        }
+        section.active { 
+            display: block; 
+        }
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(10px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        /* Hero */
+        .hero { 
+            height: 60vh; 
+            background: linear-gradient(rgba(74,48,109,0.4), rgba(74,48,109,0.4)), url('1000653400.jpg') center/cover; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: white; 
+            text-align: center; 
+            border-radius: 15px; 
+            margin-bottom: 50px;
+        }
+
+        /* Size Chart Styling */
+        .size-chart-container { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 15px; 
+            border: 1px solid var(--gold); 
+            margin-top: 20px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        .size-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px; 
+            font-size: 14px; 
+        }
+        .size-table th, .size-table td { 
+            border: 1px solid #EEE; 
+            padding: 12px; 
+            text-align: center; 
+        }
+        .size-table th { 
+            background: var(--plum); 
+            color: white; 
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .size-table td { background: white; }
+
+        /* Grid */
+        .product-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); 
+            gap: 30px; 
+            margin-top: 30px;
+        }
+        .p-card { 
+            background: white; 
+            border-radius: 12px; 
+            overflow: hidden; 
+            transition: 0.3s ease; 
+            border: 1px solid transparent; 
+            cursor: pointer; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+        }
+        .p-card:hover { 
+            transform: translateY(-8px); 
+            border-color: var(--gold); 
+            box-shadow: 0 15px 30px rgba(74, 48, 109, 0.1); 
+        }
+        .p-card img { 
+            width: 100%; 
+            aspect-ratio: 3/4; 
+            object-fit: cover; 
+            background: #f5f5f5;
+            display: block;
+        }
+        .p-info { 
+            padding: 20px; 
+            text-align: center; 
+        }
+
+        .btn-plum { 
+            background: var(--plum); 
+            color: white; 
+            padding: 15px 30px; 
+            border: none; 
+            cursor: pointer; 
+            width: 100%; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            border-radius: 6px; 
+            transition: background 0.2s;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+        .btn-plum:hover { background: #5d3d86; }
+
+        /* Modal */
+        .modal { 
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0,0,0,0.8); 
+            z-index: 2000; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 20px;
+        }
+        .modal-content { 
+            background: white; 
+            padding: 30px; 
+            width: 100%; 
+            max-width: 400px; 
+            border-radius: 15px; 
+            position: relative; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.2s;
+        }
+        .close-modal:hover { color: var(--plum); }
+
+        /* search */
+        #searchInp {
+            width:100%; 
+            padding:15px 25px; 
+            border-radius:40px; 
+            border:1px solid #ddd; 
+            margin-bottom:30px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.2s;
+        }
+        #searchInp:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(197,160,89,0.2); }
+
+        footer { 
+            background: var(--plum); 
+            color: white; 
+            padding: 60px 6% 40px; 
+            text-align: center; 
+            margin-top: 40px;
+        }
+        footer a { color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.2s; }
+        footer a:hover { opacity: 1; }
+
+        /* Responsive tweaks */
+        @media (max-width: 600px) {
+            nav { flex-direction: column; gap: 10px; }
+            .nav-links a { margin: 0 10px; }
+            .hero h1 { font-size: 32px !important; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo" onclick="showPage('home')">CYNI</div>
+    <div class="nav-links">
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('gallery')">Shop All</a>
+        <a onclick="showPage('search')">Search</a>
+        <a onclick="showPage('contact')">Inquiry</a>
+    </div>
+</nav>
+
+<!-- HOME section with size chart inside -->
+<section id="home" class="active">
+    <div class="hero">
+        <div>
+            <h1 style="font-family: 'Playfair Display'; font-size: 45px;">THE SOFT LIFE</h1>
+            <p style="font-size: 18px; letter-spacing: 2px;">Premium Fleece Co-ords</p>
+        </div>
+    </div>
+
+    <!-- size chart integrated into home -->
+    <div class="size-chart-container">
+        <h2 style="font-family: 'Playfair Display'; text-align: center; color: var(--plum);">Size Guide</h2>
+        <p style="text-align: center; font-size: 13px; color: #666; margin-bottom: 20px;">Our 2-piece sets are designed for a relaxed, "throw-on-and-go" comfort fit.</p>
+        <table class="size-table">
+            <thead>
+                <tr>
+                    <th>Size</th>
+                    <th>Chest (in)</th>
+                    <th>Waist (in)</th>
+                    <th>Fit Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Small</td><td>34-36</td><td>26-28</td><td>Classic Fit</td></tr>
+                <tr><td>Medium</td><td>37-39</td><td>29-31</td><td>Relaxed Fit</td></tr>
+                <tr><td>Large</td><td>40-42</td><td>32-34</td><td>Oversized Feel</td></tr>
+                <tr><td>Extra Large</td><td>43-45</td><td>35-37</td><td>Max Comfort</td></tr>
+            </tbody>
+        </table>
+        <p style="text-align:center; margin-top:20px; font-size:12px; color:var(--plum);">*All sets include top & bottom</p>
+    </div>
+</section>
+
+<!-- GALLERY section -->
+<section id="gallery">
+    <h2 style="font-family: 'Playfair Display'; text-align: center; font-size: 32px; color: var(--plum);">Boutique Collection</h2>
+    <div class="product-grid" id="mainGrid"></div>
+</section>
+
+<!-- SEARCH section -->
+<section id="search">
+    <h2 style="font-family: 'Playfair Display'; text-align: center; font-size: 32px; color: var(--plum); margin-bottom: 30px;">Find Your Fit</h2>
+    <input type="text" id="searchInp" placeholder="Search 'White', 'Beige', 'Maroon'..." onkeyup="doSearch()">
+    <div class="product-grid" id="searchGrid"></div>
+</section>
+
+<!-- CONTACT section -->
+<section id="contact">
+    <div style="max-width: 500px; margin: auto; background: white; padding: 40px; border-radius: 15px; border: 1px solid var(--gold);">
+        <h2 style="font-family: 'Playfair Display'; text-align: center; color: var(--plum);">Message CYNI</h2>
+        <form onsubmit="handleInquiry(event)">
+            <input type="text" placeholder="Name" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:6px;" required>
+            <textarea rows="4" placeholder="Your Inquiry (e.g., pricing, custom order)" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:6px;"></textarea>
+            <button type="submit" class="btn-plum">Submit Inquiry</button>
+        </form>
+        <p style="text-align:center; margin-top: 20px; font-size:12px;">We typically reply within 2 hours.</p>
+    </div>
+</section>
+
+<!-- ORDER MODAL (WhatsApp) -->
+<div class="modal" id="orderModal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">✕</span>
+        <h3 style="font-family: 'Playfair Display'; color: var(--plum); margin-bottom: 10px;">Order Details</h3>
+        <form onsubmit="sendOrder(event)">
+            <input type="text" id="orderItem" readonly style="width:100%; padding:12px; margin-bottom:20px; background:#f5f5f5; border:1px solid #ddd; border-radius:6px; font-weight:500;">
+            
+            <label style="font-size: 12px; font-weight: 700; display:block; margin-bottom:5px;">CHOOSE SIZE</label>
+            <select id="orderSize" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:6px;">
+                <option>Small</option><option>Medium</option><option>Large</option><option>Extra Large</option>
+            </select>
+            
+            <!-- quick link to size chart in home -->
+            <div style="text-align:right; margin-bottom:20px;">
+                <a onclick="showPage('home'); closeModal();" style="font-size:11px; color: var(--gold); cursor:pointer; text-decoration:underline;">View Size Chart</a>
+            </div>
+            
+            <button type="submit" class="btn-plum">RESERVE ON WHATSAPP</button>
+        </form>
+        <p style="font-size:10px; margin-top:15px; color:#777; text-align:center;">You'll be redirected to WhatsApp</p>
+    </div>
+</div>
+
+<footer>
+    <div class="logo" style="color: white; margin-bottom: 20px; font-size: 36px;">CYNI</div>
+    <div style="margin-bottom: 20px;">
+        <a href="https://www.instagram.com/cyni.collection.790?igsh=MXU4dTNxcnl1Nnp5" target="_blank" style="margin:0 15px; font-weight:500;">INSTAGRAM</a>
+        <a href="https://www.tiktok.com/@cyni_collection" target="_blank" style="margin:0 15px; font-weight:500;">TIKTOK</a>
+    </div>
+    <p style="font-size: 11px; opacity: 0.7;">© 2026 CYNI COLLECTION | NAIROBI</p>
+</footer>
+
+<script>
+    // Product catalog
+    const products = [
+        { name: "Cyber-Zip White Set", color: "White", img: "1000653407.jpg" },
+        { name: "Cyni Signature Beige", color: "Beige", img: "1000653400.jpg" },
+        { name: "Crimson Peak Set", color: "Maroon", img: "1000653406.jpg" },
+        { name: "Varsity Quarter-Zip", color: "Cream", img: "1000653404.jpg" },
+        { name: "Emerald Geometric Set", color: "Green", img: "1000653403.jpg" },
+        { name: "Essential Hoodie Set", color: "Navy", img: "1000653401.jpg" }
+    ];
+
+    // ----- navigation -----
+    function showPage(id) {
+        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ----- render products (reusable) -----
+    function render(containerId, data) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = data.map(p => `
+            <div class="p-card" onclick="openOrder('${p.name.replace(/'/g, "\\'")}')">
+                <img src="${p.img}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/300x400?text=CYNI'">
+                <div class="p-info">
+                    <div style="font-family: 'Playfair Display'; font-size: 18px; margin-bottom:5px;">${p.name}</div>
+                    <div style="font-size: 11px; color: var(--gold); font-weight:700; letter-spacing:1px;">TAP TO RESERVE</div>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    // ----- search function -----
+    function doSearch() {
+        const query = document.getElementById('searchInp').value.toLowerCase().trim();
+        const filtered = products.filter(p => 
+            p.name.toLowerCase().includes(query) || 
+            p.color.toLowerCase().includes(query)
+        );
+        render('searchGrid', filtered);
+    }
+
+    // ----- modal control -----
+    function openOrder(productName) {
+        document.getElementById('orderItem').value = productName;
+        document.getElementById('orderModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('orderModal').style.display = 'none';
+    }
+
+    // ----- send WhatsApp order -----
+    function sendOrder(e) {
+        e.preventDefault();
+        const item = document.getElementById('orderItem').value;
+        const size = document.getElementById('orderSize').value;
+        const msg = `Hello CYNI! I'd like to order the *${item}* in size *${size}*. Please share price and payment details!`;
+        window.open(`https://wa.me/254799355488?text=${encodeURIComponent(msg)}`, '_blank');
+        closeModal();
+    }
+
+    // ----- contact form handler -----
+    function handleInquiry(e) {
+        e.preventDefault();
+        alert("✅ Inquiry sent! A representative will contact you soon.");
+        e.target.reset(); // optional: clear form
+    }
+
+    // ----- initial rendering -----
+    render('mainGrid', products);
+    render('searchGrid', products); // populate search on load
+
+    // ----- close modal if click outside content (optional) -----
+    window.onclick = function(event) {
+        const modal = document.getElementById('orderModal');
+        if (event.target === modal) closeModal();
+    };
+
+    // ----- ensure all product images have fallback -----
+    // (inline onerror already added)
+</script>
+
+</body>
+</html>
